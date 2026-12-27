@@ -16,6 +16,25 @@
 header{background:var(--green);padding:22px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .logo{color:#e5d4a9;font-size:22px;letter-spacing:3px;text-decoration:none}
 header a.back{color:white;text-decoration:none;font:13px Arial,sans-serif}
+  header a.back{color:white;text-decoration:none;font:13px Arial,sans-serif}
+
+/* Til tugmalari */
+.languages {
+  display: flex;
+  gap: 8px;
+}
+.languages button {
+  background: transparent;
+  color: white;
+  border: 1px solid #b69a61;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.languages button.active {
+  background: #b69a61;
+  color: #123d32;
+}
 .hero{
   min-height:540px;
   background:linear-gradient(90deg,rgba(9,35,28,.82),rgba(9,35,28,.20)),url('./wide_cinematic_desert_silk_road_scene_at_golden_ho.png') center/cover no-repeat;
@@ -37,25 +56,44 @@ footer{background:#0b2b23;color:#d9d4c8;text-align:center;padding:25px;font:12px
 </head>
 <body>
 <header><a class="logo" href="index.html">AURELIA JOURNEY JOURNAL</a><a class="back" href="index.html">← Back to journal</a></header>
-<div class="hero"><div><div class="eyebrow">CULTURE · HISTORY · DISCOVERY</div><h1>In the Footsteps of Marco Polo</h1><p class="subtitle">Following the Ancient Silk Roads Through Central Asia</p></div></div>
+  <div class="languages">
+  <button onclick="setLanguage('en')">EN</button>
+  <button onclick="setLanguage('it')">IT</button>
+  <button onclick="setLanguage('de')">DE</button>
+  <button onclick="setLanguage('es')">ES</button>
+  <button onclick="setLanguage('fr')">FR</button>
+</div>
+<div class="hero"><div><div class="eyebrow">CULTURE · HISTORY · DISCOVERY</div><<h1 data-i18n="title">In the Footsteps of Marco Polo</h1><p class="subtitle" data-i18n="subtitle">Following the Ancient Silk Roads Through Central Asia</p></div></div>
 <article>
 <div class="meta">TRAVEL STORIES · CENTRAL ASIA</div>
 <p>In the thirteenth century, a young Venetian traveller named Marco Polo set out on a journey that would become one of the most celebrated travel stories in history. His account introduced many European readers to distant landscapes, unfamiliar customs and the extraordinary scale of Asia. The world he travelled through was connected by a network of routes later known collectively as the Silk Roads.</p>
 <p>These roads were never a single track across a map. They were changing networks of caravan trails, mountain passes, oasis towns and trading centres. Merchants, diplomats, scholars and pilgrims moved along them, carrying silk and spices, but also languages, beliefs, technologies and ideas.</p>
-<h2>Across the crossroads of Central Asia</h2>
+<h2 data-i18n="section1">Across the crossroads of Central Asia</h2>
 <p>Marco Polo travelled east with his father Niccolò and uncle Maffeo, following routes that crossed Persia and the lands of Central Asia before reaching the Mongol Empire and China. The exact paths of medieval travellers could vary with politics, weather and security. It is therefore more accurate to imagine his journey within a wider Silk Road world than to claim that every famous Central Asian city was a confirmed stop on his personal itinerary.</p>
-<h2>Samarkand: a meeting of worlds</h2>
+<h2 data-i18n="section2">Samarkand: a meeting of worlds</h2>
 <p>Today, Samarkand remains one of the most evocative names associated with the Silk Roads. Its monumental madrasas, tiled domes and busy historic centre reflect centuries of exchange between cultures. The city flourished under different rulers and became especially renowned during the age of Amir Timur. Walking through Registan Square, visitors can sense how architecture and scholarship helped make Central Asia a meeting place between distant regions.</p>
-<h2>Bukhara: knowledge and commerce</h2>
+<h2 data-i18n="section3">Bukhara: knowledge and commerce</h2>
 <p>Bukhara grew as an important centre of trade, religion and learning. Its mosques, madrasas, trading domes and narrow lanes preserve the atmosphere of a city shaped by generations of merchants and scholars. Marco Polo's father and uncle had travelled through Bukhara on an earlier journey, before Marco joined them on their later expedition east. The city is therefore part of the family's travel story and the wider network that made such journeys possible.</p>
-<h2>Merv: the great oasis</h2>
+<h2 data-i18n="section4">Merv: the great oasis</h2>
 <p>In present-day Turkmenistan, the ancient oasis of Merv was among the most important urban centres of the medieval Islamic world. Its archaeological remains reveal a succession of cities that grew along routes linking Persia, Central Asia and beyond. Merv reminds us that the Silk Roads depended not only on famous capitals, but also on oasis settlements where caravans could rest, exchange goods and continue their journeys.</p>
-<h2>Beyond the best-known cities</h2>
+<h2 data-i18n="section5">Beyond the best-known cities</h2>
 <p>Further east, the routes connected the Fergana Valley, the mountain corridors of what are now Tajikistan and Kyrgyzstan, and the great steppe routes of Kazakhstan. Places such as Khujand, Panjakent, Osh, Uzgen, Taraz and Turkistan belong to this broader history of movement and exchange. Their stories are distinct, yet together they reveal how closely linked the peoples of Central Asia were to the wider world.</p>
-<h2>A journey through living history</h2>
+<h2 data-i18n="section6">A journey through living history</h2>
 <p>Following the Silk Roads today is not about retracing one traveller's footsteps exactly. It is about discovering the landscapes and communities that sustained centuries of connection. From the blue-tiled monuments of Uzbekistan to the desert horizons of Turkmenistan and the mountain valleys of Kyrgyzstan and Tajikistan, Central Asia offers a remarkable journey through history that is still alive in its architecture, traditions, food and hospitality.</p>
 <div class="note">Historical note: The cities described here represent the wider Silk Road network and its regional legacy. They should not all be understood as documented stops on Marco Polo's own itinerary.</div>
 </article>
 <footer>© 2026 AURELIA JOURNEY JOURNAL · CULTURE · HISTORY · DISCOVERY</footer>
+  <script>
+function setLanguage(lang) {
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll('.languages button').forEach(button => {
+    button.classList.toggle(
+      'active',
+      button.getAttribute('onclick').includes("'" + lang + "'")
+    );
+  });
+}
+</script>
 </body>
 </html>
