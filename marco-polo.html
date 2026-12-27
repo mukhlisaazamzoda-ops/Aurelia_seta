@@ -17,6 +17,22 @@ header{background:var(--green);padding:22px 7%;display:flex;justify-content:spac
 .logo{color:#e5d4a9;font-size:22px;letter-spacing:3px;text-decoration:none}
 header a.back{color:white;text-decoration:none;font:13px Arial,sans-serif}
   header a.back{color:white;text-decoration:none;font:13px Arial,sans-serif}
+  .languages {
+  display: flex;
+  gap: 8px;
+}
+.languages button {
+  background: transparent;
+  color: white;
+  border: 1px solid #b69a61;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.languages button.active {
+  background: #b69a61;
+  color: #123d32;
+}
 
 /* Til tugmalari */
 .languages {
@@ -55,8 +71,17 @@ footer{background:#0b2b23;color:#d9d4c8;text-align:center;padding:25px;font:12px
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html">AURELIA JOURNEY JOURNAL</a><a class="back" href="index.html" data-i18n="back">← Back to journal</a></header>
-  <div class="languages">
+<header>
+<a class="logo" href="index.html">AURELIA JOURNEY JOURNAL</a>
+<a class="back" href="index.html" data-i18n="back">← Back to journal</a>
+<div class="languages">
+<button class="active" onclick="setLanguage('en')">EN</button>
+<button onclick="setLanguage('it')">IT</button>
+<button onclick="setLanguage('de')">DE</button>
+<button onclick="setLanguage('es')">ES</button>
+<button onclick="setLanguage('fr')">FR</button>
+</div>
+</header>  <div class="languages">
   <button onclick="setLanguage('en')">EN</button>
   <button onclick="setLanguage('it')">IT</button>
   <button onclick="setLanguage('de')">DE</button>
@@ -84,13 +109,138 @@ footer{background:#0b2b23;color:#d9d4c8;text-align:center;padding:25px;font:12px
 </article>
 <footer>© 2026 AURELIA JOURNEY JOURNAL · CULTURE · HISTORY · DISCOVERY</footer>
   <script>
+const translations = {
+en: {
+title:"In the Footsteps of Marco Polo",
+subtitle:"Following the Ancient Silk Roads Through Central Asia",
+section1:"Across the crossroads of Central Asia",
+section2:"Samarkand: a meeting of worlds",
+section3:"Bukhara: knowledge and commerce",
+section4:"Merv: the great oasis",
+section5:"Beyond the best-known cities",
+section6:"A journey through living history",
+p1:"In the thirteenth century, a young Venetian traveller named Marco Polo set out on a journey that would become one of the most celebrated travel stories in history. His account introduced many European readers to distant landscapes, unfamiliar customs and the extraordinary scale of Asia. The world he travelled through was connected by a network of routes later known collectively as the Silk Roads.",
+p2:"These roads were never a single track across a map. They were changing networks of caravan trails, mountain passes, oasis towns and trading centres. Merchants, diplomats, scholars and pilgrims moved along them, carrying silk and spices, but also languages, beliefs, technologies and ideas.",
+p3:"Marco Polo travelled east with his father Niccolò and uncle Maffeo, following routes that crossed Persia and the lands of Central Asia before reaching the Mongol Empire and China. The exact paths of medieval travellers could vary with politics, weather and security. It is therefore more accurate to imagine his journey within a wider Silk Road world than to claim that every famous Central Asian city was a confirmed stop on his personal itinerary.",
+p4:"Today, Samarkand remains one of the most evocative names associated with the Silk Roads. Its monumental madrasas, tiled domes and busy historic centre reflect centuries of exchange between cultures. The city flourished under different rulers and became especially renowned during the age of Amir Timur. Walking through Registan Square, visitors can sense how architecture and scholarship helped make Central Asia a meeting place between distant regions.",
+p5:"Bukhara grew as an important centre of trade, religion and learning. Its mosques, madrasas, trading domes and narrow lanes preserve the atmosphere of a city shaped by generations of merchants and scholars. Marco Polo's father and uncle had travelled through Bukhara on an earlier journey, before Marco joined them on their later expedition east. The city is therefore part of the family's travel story and the wider network that made such journeys possible.",
+p6:"In present-day Turkmenistan, the ancient oasis of Merv was among the most important urban centres of the medieval Islamic world. Its archaeological remains reveal a succession of cities that grew along routes linking Persia, Central Asia and beyond. Merv reminds us that the Silk Roads depended not only on famous capitals, but also on oasis settlements where caravans could rest, exchange goods and continue their journeys.",
+p7:"Further east, the routes connected the Fergana Valley, the mountain corridors of what are now Tajikistan and Kyrgyzstan, and the great steppe routes of Kazakhstan. Places such as Khujand, Panjakent, Osh, Uzgen, Taraz and Turkistan belong to this broader history of movement and exchange. Their stories are distinct, yet together they reveal how closely linked the peoples of Central Asia were to the wider world.",
+p8:"Following the Silk Roads today is not about retracing one traveller's footsteps exactly. It is about discovering the landscapes and communities that sustained centuries of connection. From the blue-tiled monuments of Uzbekistan to the desert horizons of Turkmenistan and the mountain valleys of Kyrgyzstan and Tajikistan, Central Asia offers a remarkable journey through history that is still alive in its architecture, traditions, food and hospitality.",
+note:"Historical note: The cities described here represent the wider Silk Road network and its regional legacy. They should not all be understood as documented stops on Marco Polo's own itinerary.",
+meta:"TRAVEL STORIES · CENTRAL ASIA",
+eyebrow:"CULTURE · HISTORY · DISCOVERY",
+back:"← Back to journal"
+},
+
+it: {
+title:"Sulle orme di Marco Polo",
+subtitle:"Lungo le antiche Vie della Seta attraverso l'Asia Centrale",
+section1:"Al crocevia dell'Asia Centrale",
+section2:"Samarcanda: un incontro di mondi",
+section3:"Bukhara: sapere e commercio",
+section4:"Merv: la grande oasi",
+section5:"Oltre le città più conosciute",
+section6:"Un viaggio nella storia vivente",
+p1:"Nel XIII secolo, un giovane viaggiatore veneziano di nome Marco Polo intraprese un viaggio che sarebbe diventato uno dei racconti di viaggio più celebri della storia. Il suo resoconto fece conoscere a molti lettori europei paesaggi lontani, usanze sconosciute e la straordinaria vastità dell'Asia. Il mondo che attraversò era collegato da una rete di itinerari che in seguito sarebbe stata conosciuta nel suo insieme come le Vie della Seta.",
+p2:"Queste vie non erano mai un unico percorso tracciato su una mappa. Erano reti mutevoli di piste carovaniere, passi montani, città-oasi e centri commerciali. Mercanti, diplomatici, studiosi e pellegrini le percorrevano trasportando non solo seta e spezie, ma anche lingue, credenze, tecnologie e idee.",
+p3:"Marco Polo viaggiò verso est con il padre Niccolò e lo zio Maffeo, seguendo itinerari che attraversavano la Persia e le terre dell'Asia Centrale prima di raggiungere l'Impero mongolo e la Cina. I percorsi esatti dei viaggiatori medievali potevano variare in base alla situazione politica, al clima e alla sicurezza. È quindi più corretto collocare il suo viaggio nel più ampio mondo delle Vie della Seta, piuttosto che affermare che ogni famosa città dell'Asia Centrale fosse una tappa documentata del suo itinerario personale.",
+p4:"Oggi Samarcanda rimane uno dei nomi più suggestivi associati alle Vie della Seta. Le sue monumentali madrase, le cupole decorate con maioliche e il vivace centro storico riflettono secoli di scambi tra culture. La città prosperò sotto diversi sovrani e raggiunse particolare fama durante l'epoca di Amir Timur. Passeggiando nella piazza del Registan, i visitatori possono percepire come l'architettura e il sapere abbiano contribuito a fare dell'Asia Centrale un punto d'incontro tra regioni lontane.",
+p5:"Bukhara si sviluppò come importante centro di commercio, religione e sapere. Le sue moschee, madrase, cupole commerciali e stradine conservano l'atmosfera di una città plasmata da generazioni di mercanti e studiosi. Il padre e lo zio di Marco Polo avevano attraversato Bukhara durante un viaggio precedente, prima che Marco si unisse a loro nella successiva spedizione verso est. La città fa quindi parte della storia dei viaggi della famiglia e della più ampia rete che rendeva possibili simili itinerari.",
+p6:"Nell'attuale Turkmenistan, l'antica oasi di Merv era uno dei più importanti centri urbani del mondo islamico medievale. I suoi resti archeologici rivelano una successione di città sviluppatesi lungo le rotte che collegavano la Persia, l'Asia Centrale e territori ancora più lontani. Merv ricorda che le Vie della Seta dipendevano non soltanto dalle capitali più famose, ma anche dagli insediamenti-oasi dove le carovane potevano riposare, scambiare merci e proseguire il viaggio.",
+p7:"Più a est, le rotte collegavano la Valle di Fergana, i corridoi montani degli attuali Tagikistan e Kirghizistan e le grandi vie della steppa del Kazakistan. Luoghi come Khujand, Panjakent, Osh, Uzgen, Taraz e Turkistan appartengono a questa più ampia storia di spostamenti e scambi. Le loro vicende sono diverse, ma insieme rivelano quanto fossero strettamente legati i popoli dell'Asia Centrale al resto del mondo.",
+p8:"Seguire oggi le Vie della Seta non significa ripercorrere esattamente le orme di un singolo viaggiatore. Significa scoprire i paesaggi e le comunità che hanno sostenuto secoli di connessioni. Dai monumenti dalle maioliche azzurre dell'Uzbekistan agli orizzonti desertici del Turkmenistan e alle valli montane del Kirghizistan e del Tagikistan, l'Asia Centrale offre uno straordinario viaggio attraverso una storia ancora viva nell'architettura, nelle tradizioni, nella cucina e nell'ospitalità.",
+note:"Nota storica: Le città descritte rappresentano la più ampia rete delle Vie della Seta e la sua eredità regionale. Non devono essere tutte considerate tappe documentate dell'itinerario personale di Marco Polo.",
+meta:"RACCONTI DI VIAGGIO · ASIA CENTRALE",
+eyebrow:"CULTURA · STORIA · SCOPERTA",
+back:"← Torna al giornale"
+},
+
+de: {
+title:"Auf den Spuren von Marco Polo",
+subtitle:"Entlang der alten Seidenstraßen durch Zentralasien",
+section1:"Am Knotenpunkt Zentralasiens",
+section2:"Samarkand: eine Begegnung der Welten",
+section3:"Buchara: Wissen und Handel",
+section4:"Merw: die große Oase",
+section5:"Jenseits der bekanntesten Städte",
+section6:"Eine Reise durch lebendige Geschichte",
+p1:"Im 13. Jahrhundert begab sich ein junger venezianischer Reisender namens Marco Polo auf eine Reise, die zu einer der berühmtesten Reiseerzählungen der Geschichte werden sollte. Sein Bericht eröffnete vielen europäischen Lesern Einblicke in ferne Landschaften, unbekannte Bräuche und die außergewöhnliche Größe Asiens. Die Welt, durch die er reiste, war durch ein Netz von Routen verbunden, das später insgesamt als Seidenstraßen bekannt wurde.",
+p2:"Diese Straßen waren niemals eine einzige Linie auf einer Landkarte. Sie bildeten ein wechselndes Netz aus Karawanenwegen, Gebirgspässen, Oasenstädten und Handelszentren. Händler, Diplomaten, Gelehrte und Pilger bewegten sich auf ihnen und transportierten nicht nur Seide und Gewürze, sondern auch Sprachen, Glaubensvorstellungen, Technologien und Ideen.",
+p3:"Marco Polo reiste mit seinem Vater Niccolò und seinem Onkel Maffeo nach Osten. Ihre Wege führten durch Persien und die Länder Zentralasiens, bevor sie das Mongolische Reich und China erreichten. Die genauen Routen mittelalterlicher Reisender konnten je nach politischer Lage, Wetter und Sicherheitsbedingungen variieren. Daher ist es zutreffender, seine Reise in die größere Welt der Seidenstraßen einzuordnen, statt jede berühmte zentralasiatische Stadt als bestätigte Station seiner persönlichen Route darzustellen.",
+p4:"Samarkand gehört bis heute zu den eindrucksvollsten Namen, die mit den Seidenstraßen verbunden sind. Seine monumentalen Medresen, gefliesten Kuppeln und das lebendige historische Zentrum spiegeln Jahrhunderte des kulturellen Austauschs wider. Unter verschiedenen Herrschern entwickelte sich die Stadt weiter und erlangte besonders während der Zeit Amir Timurs große Bedeutung. Ein Spaziergang über den Registan-Platz vermittelt, wie Architektur und Wissenschaft Zentralasien zu einem Treffpunkt ferner Regionen machten.",
+p5:"Buchara entwickelte sich zu einem bedeutenden Zentrum des Handels, der Religion und der Bildung. Moscheen, Medresen, Handelskuppeln und enge Gassen bewahren die Atmosphäre einer Stadt, die von Generationen von Kaufleuten und Gelehrten geprägt wurde. Marco Polos Vater und Onkel waren bereits auf einer früheren Reise durch Buchara gekommen, bevor Marco sie auf ihrer späteren Expedition nach Osten begleitete. Die Stadt ist somit Teil der Reisegeschichte der Familie und des größeren Netzwerks, das solche Reisen ermöglichte.",
+p6:"Im heutigen Turkmenistan gehörte die alte Oase Merw zu den bedeutendsten städtischen Zentren der mittelalterlichen islamischen Welt. Ihre archäologischen Überreste zeigen eine Abfolge von Städten, die entlang der Routen zwischen Persien, Zentralasien und den weiter entfernten Regionen entstanden. Merw erinnert daran, dass die Seidenstraßen nicht nur von berühmten Hauptstädten abhingen, sondern auch von Oasensiedlungen, in denen Karawanen rasten, Waren austauschen und ihre Reise fortsetzen konnten.",
+p7:"Weiter östlich verbanden die Routen das Ferghanatal, die Gebirgskorridore des heutigen Tadschikistan und Kirgisistan sowie die großen Steppenwege Kasachstans. Orte wie Chudschand, Pandschakent, Osch, Usgen, Taras und Turkistan gehören zu dieser umfassenderen Geschichte von Bewegung und Austausch. Ihre Geschichten sind unterschiedlich, zeigen gemeinsam jedoch, wie eng die Völker Zentralasiens mit der übrigen Welt verbunden waren.",
+p8:"Die Seidenstraßen heute zu bereisen bedeutet nicht, exakt die Schritte eines einzelnen Reisenden nachzuverfolgen. Es bedeutet, Landschaften und Gemeinschaften zu entdecken, die jahrhundertelange Verbindungen ermöglicht haben. Von den blau gekachelten Monumenten Usbekistans über die Wüstenhorizonte Turkmenistans bis zu den Bergtälern Kirgisistans und Tadschikistans bietet Zentralasien eine außergewöhnliche Reise durch eine Geschichte, die in Architektur, Traditionen, Küche und Gastfreundschaft weiterlebt.",
+note:"Historischer Hinweis: Die hier beschriebenen Städte stehen für das größere Netzwerk der Seidenstraßen und sein regionales Erbe. Sie sollten nicht alle als belegte Stationen von Marco Polos persönlicher Reiseroute verstanden werden.",
+meta:"REISEGESCHICHTEN · ZENTRALASIEN",
+eyebrow:"KULTUR · GESCHICHTE · ENTDECKUNG",
+back:"← Zurück zum Journal"
+},
+
+es: {
+title:"Tras las huellas de Marco Polo",
+subtitle:"Siguiendo las antiguas Rutas de la Seda por Asia Central",
+section1:"En la encrucijada de Asia Central",
+section2:"Samarcanda: un encuentro de mundos",
+section3:"Bujará: conocimiento y comercio",
+section4:"Merv: el gran oasis",
+section5:"Más allá de las ciudades más conocidas",
+section6:"Un viaje por una historia viva",
+p1:"En el siglo XIII, un joven viajero veneciano llamado Marco Polo emprendió un viaje que se convertiría en uno de los relatos de viajes más célebres de la historia. Su relato acercó a muchos lectores europeos paisajes lejanos, costumbres desconocidas y la extraordinaria dimensión de Asia. El mundo que recorrió estaba conectado por una red de rutas que más tarde sería conocida en conjunto como las Rutas de la Seda.",
+p2:"Estas rutas nunca fueron un único camino trazado en un mapa. Eran redes cambiantes de caminos de caravanas, pasos de montaña, ciudades-oasis y centros comerciales. Mercaderes, diplomáticos, eruditos y peregrinos las recorrían transportando no solo seda y especias, sino también lenguas, creencias, tecnologías e ideas.",
+p3:"Marco Polo viajó hacia el este con su padre Niccolò y su tío Maffeo, siguiendo rutas que atravesaban Persia y las tierras de Asia Central antes de llegar al Imperio mongol y China. Los itinerarios exactos de los viajeros medievales podían variar según la política, el clima y la seguridad. Por ello, es más preciso situar su viaje dentro del mundo más amplio de las Rutas de la Seda que afirmar que cada famosa ciudad de Asia Central fue una parada confirmada de su itinerario personal.",
+p4:"Hoy, Samarcanda sigue siendo uno de los nombres más evocadores asociados a las Rutas de la Seda. Sus monumentales madrasas, cúpulas revestidas de azulejos y animado centro histórico reflejan siglos de intercambio entre culturas. La ciudad prosperó bajo distintos gobernantes y alcanzó especial renombre durante la época de Amir Timur. Al pasear por la plaza del Registán, los visitantes pueden percibir cómo la arquitectura y el conocimiento convirtieron Asia Central en un punto de encuentro entre regiones lejanas.",
+p5:"Bujará creció hasta convertirse en un importante centro de comercio, religión y conocimiento. Sus mezquitas, madrasas, cúpulas comerciales y callejuelas conservan el ambiente de una ciudad marcada por generaciones de comerciantes y eruditos. El padre y el tío de Marco Polo habían pasado por Bujará en un viaje anterior, antes de que Marco se uniera a ellos en su posterior expedición hacia el este. Por eso, la ciudad forma parte de la historia viajera de la familia y de la red más amplia que hizo posibles estos viajes.",
+p6:"En el actual Turkmenistán, el antiguo oasis de Merv fue uno de los centros urbanos más importantes del mundo islámico medieval. Sus restos arqueológicos revelan una sucesión de ciudades que crecieron a lo largo de las rutas que conectaban Persia, Asia Central y territorios más lejanos. Merv nos recuerda que las Rutas de la Seda dependían no solo de capitales famosas, sino también de asentamientos-oasis donde las caravanas podían descansar, intercambiar mercancías y continuar su viaje.",
+p7:"Más al este, las rutas conectaban el valle de Ferganá, los corredores montañosos de los actuales Tayikistán y Kirguistán y las grandes rutas de la estepa de Kazajistán. Lugares como Juyand, Panjakent, Osh, Uzgen, Taraz y Turkistán forman parte de esta historia más amplia de movimiento e intercambio. Sus historias son distintas, pero juntas muestran lo estrechamente vinculados que estaban los pueblos de Asia Central con el resto del mundo.",
+p8:"Recorrer hoy las Rutas de la Seda no consiste en seguir exactamente los pasos de un solo viajero. Se trata de descubrir los paisajes y las comunidades que mantuvieron siglos de conexión. Desde los monumentos de azulejos azules de Uzbekistán hasta los horizontes desérticos de Turkmenistán y los valles montañosos de Kirguistán y Tayikistán, Asia Central ofrece un viaje extraordinario por una historia que sigue viva en su arquitectura, tradiciones, gastronomía y hospitalidad.",
+note:"Nota histórica: Las ciudades descritas aquí representan la red más amplia de las Rutas de la Seda y su legado regional. No todas deben considerarse paradas documentadas del itinerario personal de Marco Polo.",
+meta:"RELATOS DE VIAJE · ASIA CENTRAL",
+eyebrow:"CULTURA · HISTORIA · DESCUBRIMIENTO",
+back:"← Volver al diario"
+},
+
+fr: {
+title:"Sur les traces de Marco Polo",
+subtitle:"À travers les anciennes Routes de la Soie en Asie centrale",
+section1:"Au carrefour de l'Asie centrale",
+section2:"Samarcande : une rencontre de mondes",
+section3:"Boukhara : savoir et commerce",
+section4:"Merv : la grande oasis",
+section5:"Au-delà des villes les plus connues",
+section6:"Un voyage au cœur d'une histoire vivante",
+p1:"Au XIIIe siècle, un jeune voyageur vénitien nommé Marco Polo entreprit un voyage qui allait devenir l'un des récits de voyage les plus célèbres de l'histoire. Son témoignage fit découvrir à de nombreux lecteurs européens des paysages lointains, des coutumes inconnues et l'immensité extraordinaire de l'Asie. Le monde qu'il traversa était relié par un réseau de routes qui serait plus tard connu collectivement sous le nom de Routes de la Soie.",
+p2:"Ces routes n'ont jamais constitué un chemin unique tracé sur une carte. Elles formaient des réseaux changeants de pistes caravanières, de cols montagneux, de villes-oasis et de centres commerciaux. Marchands, diplomates, savants et pèlerins les parcouraient, transportant non seulement de la soie et des épices, mais aussi des langues, des croyances, des technologies et des idées.",
+p3:"Marco Polo voyagea vers l'est avec son père Niccolò et son oncle Maffeo, en suivant des itinéraires qui traversaient la Perse et les terres d'Asie centrale avant d'atteindre l'Empire mongol et la Chine. Les itinéraires exacts des voyageurs médiévaux pouvaient varier selon la situation politique, le climat et la sécurité. Il est donc plus juste d'inscrire son voyage dans l'univers plus vaste des Routes de la Soie que d'affirmer que chaque ville célèbre d'Asie centrale constituait une étape confirmée de son parcours personnel.",
+p4:"Aujourd'hui, Samarcande demeure l'un des noms les plus évocateurs associés aux Routes de la Soie. Ses médersas monumentales, ses dômes ornés de faïences et son centre historique animé témoignent de siècles d'échanges entre les cultures. La ville prospéra sous différents souverains et acquit une renommée particulière à l'époque d'Amir Timur. En parcourant la place du Registan, les visiteurs peuvent ressentir comment l'architecture et le savoir ont fait de l'Asie centrale un lieu de rencontre entre des régions lointaines.",
+p5:"Boukhara devint un important centre de commerce, de religion et de savoir. Ses mosquées, médersas, coupoles marchandes et ruelles étroites préservent l'atmosphère d'une ville façonnée par des générations de marchands et de savants. Le père et l'oncle de Marco Polo avaient traversé Boukhara lors d'un voyage antérieur, avant que Marco ne les rejoigne pour leur expédition ultérieure vers l'est. La ville fait donc partie de l'histoire des voyages de la famille et du réseau plus vaste qui rendait ces voyages possibles.",
+p6:"Dans l'actuel Turkménistan, l'ancienne oasis de Merv comptait parmi les centres urbains les plus importants du monde islamique médiéval. Ses vestiges archéologiques révèlent une succession de villes développées le long des routes reliant la Perse, l'Asie centrale et des régions plus lointaines. Merv rappelle que les Routes de la Soie dépendaient non seulement de capitales célèbres, mais aussi de villages-oasis où les caravanes pouvaient se reposer, échanger des marchandises et poursuivre leur route.",
+p7:"Plus à l'est, les routes reliaient la vallée de Ferghana, les couloirs montagneux des actuels Tadjikistan et Kirghizistan, ainsi que les grandes routes des steppes du Kazakhstan. Des lieux tels que Khodjent, Panjakent, Och, Uzgen, Taraz et Turkestan appartiennent à cette histoire plus vaste de déplacements et d'échanges. Leurs histoires sont distinctes, mais elles révèlent ensemble à quel point les peuples d'Asie centrale étaient liés au reste du monde.",
+p8:"Suivre aujourd'hui les Routes de la Soie ne consiste pas à retracer exactement les pas d'un seul voyageur. Il s'agit de découvrir les paysages et les communautés qui ont entretenu des siècles de relations. Des monuments aux carreaux bleus de l'Ouzbékistan aux horizons désertiques du Turkménistan et aux vallées montagneuses du Kirghizistan et du Tadjikistan, l'Asie centrale offre un voyage remarquable à travers une histoire toujours vivante dans son architecture, ses traditions, sa cuisine et son hospitalité.",
+note:"Note historique : Les villes présentées ici représentent le réseau plus vaste des Routes de la Soie et son héritage régional. Elles ne doivent pas toutes être considérées comme des étapes attestées de l'itinéraire personnel de Marco Polo.",
+meta:"RÉCITS DE VOYAGE · ASIE CENTRALE",
+eyebrow:"CULTURE · HISTOIRE · DÉCOUVERTE",
+back:"← Retour au journal"
+}
+};
+
 function setLanguage(lang) {
+  const words = translations[lang];
+  if (!words) return;
+
   document.documentElement.lang = lang;
 
-  document.querySelectorAll('.languages button').forEach(button => {
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (words[key]) element.textContent = words[key];
+  });
+
+  document.querySelectorAll(".languages button").forEach(button => {
     button.classList.toggle(
-      'active',
-      button.getAttribute('onclick').includes("'" + lang + "'")
+      "active",
+      button.getAttribute("onclick").includes("'" + lang + "'")
     );
   });
 }
